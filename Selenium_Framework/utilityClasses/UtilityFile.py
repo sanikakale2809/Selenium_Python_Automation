@@ -1,6 +1,8 @@
 import logging
 from datetime import datetime
 import configparser
+from pathlib import Path
+import openpyxl
 
 class CommonFunction:
 
@@ -17,11 +19,16 @@ class CommonFunction:
         driver.save_screenshot(screenshot_path)
         print("Screenshot captured successfully")
 
-
     @staticmethod
     def getAppCred(key):
-        config = configparser.RawConfigParser()              # create object of RawConfigParser class
-        config.read(".\\Selenium_Framework\\ConfigurationFiles\\config.ini")        #
+
+        config = configparser.RawConfigParser()
+        config_path = Path(__file__).resolve().parents[1] / "ConfigurationFiles" / "config.ini"
+        loaded_files = config.read(config_path)
+        if not loaded_files:
+            raise FileNotFoundError(f"Config file not found: {config_path}")
+        if not config.has_section("App_Credentials"):
+            raise ValueError("App_Credentials section missing in config.ini")
         value = config.get("App_Credentials", key)
         return value
 
@@ -49,19 +56,31 @@ class CommonFunction:
 
     @staticmethod
     def loggen():
-        # Generate filename with current date & time -> convert to string
         current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-        log_filename = f".\\Selenium_Framework\\Logs\\SwagLabLogs_{current_time}.log"
 
-        # The f stands for formatted string literal (also called an f-string)
+        # Get Selenium_Framework folder path
+        framework_path = Path(__file__).resolve().parents[1]
 
-        logging.basicConfig(filename=log_filename,
-                format='%(asctime)s: %(levelname)s: %(message)s',
-                datefmt="%Y-%m-%d %H:%M:%S",
-                force=True)
-
+        # Get Logs folder
+        log_dir = framework_path / "Logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_filename = log_dir / f"SwagLabLogs_{current_time}.log"
+        logging.basicConfig(
+            filename=str(log_filename),
+            format='%(asctime)s: %(levelname)s: %(message)s',
+            datefmt="%Y-%m-%d %H:%M:%S",
+            force=True
+        )
         logger = logging.getLogger()
         logger.setLevel(logging.INFO)
         return logger
+
+    @staticmethod
+    def getDataFromExcel(rowIndex, colIndex):
+        workbook = openpyxl.load_workbook("C:\\Users\\Bhavesh\\Sanika\\PycharmProjects\\Selenium Project\\Selenium_Framework\\Test Data\\SwagLab.xlsx")
+        sheet = workbook['Sheet1']
+
+        cellValue = sheet.cell(rowIndex, colIndex).value
+        return cellValue
 
 

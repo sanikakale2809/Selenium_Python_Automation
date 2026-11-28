@@ -24,7 +24,7 @@ class TestSwagLabLoginPage:
 
         homeObj = SwagLabHomePage(driver)
         actHeaderName = homeObj.getLogoText()
-        expHeaderName = "Swag Labs"
+        expHeaderName = CommonFunction.getDataFromExcel(1,1)
 
         if actHeaderName == expHeaderName:
             self.logger.info("------Login Test is Passed-----")
@@ -50,7 +50,7 @@ class TestSwagLabLoginPage:
         self.logger.info("-----Click on Login Btn-----")
         time.sleep(2)
         actLoginFailedErrorMsg = login.getLoginFailedErrorMsg()
-        expLoginFailedErrorMsg = "Epic sadface: Username and password do not match any user in this service"
+        expLoginFailedErrorMsg = CommonFunction.getDataFromExcel(2,1)
 
         if actLoginFailedErrorMsg == expLoginFailedErrorMsg:
             self.logger.info("---Login Failed Test is Passed: Act & Exp login failed error message match---")
