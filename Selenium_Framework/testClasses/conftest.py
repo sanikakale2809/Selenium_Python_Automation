@@ -52,5 +52,5 @@ def browser(request):
 @pytest.hookimpl(optionalhook=True)
 def pytest_metadata(metadata):
    metadata['Project Name'] = 'Swag Labs'
-   metadata['Module Name'] = 'Login'
+   metadata['Module Name'] = 'Product'
    metadata['Tester Name'] = 'Sanika'

@@ -3,6 +3,10 @@ from datetime import datetime
 import configparser
 from pathlib import Path
 import openpyxl
+import time
+
+from pageClasses.Login import SwagLabLoginPage
+
 
 class CommonFunction:
 
@@ -56,24 +60,21 @@ class CommonFunction:
 
     @staticmethod
     def loggen():
+        # Generate filename with current date & time -> convert to string
         current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        log_filename = f".\\Selenium_Framework\\Logs\\SwagLabLogs_{current_time}.log"
 
-        # Get Selenium_Framework folder path
-        framework_path = Path(__file__).resolve().parents[1]
+        # The f stands for formatted string literal (also called an f-string)
 
-        # Get Logs folder
-        log_dir = framework_path / "Logs"
-        log_dir.mkdir(parents=True, exist_ok=True)
-        log_filename = log_dir / f"SwagLabLogs_{current_time}.log"
-        logging.basicConfig(
-            filename=str(log_filename),
-            format='%(asctime)s: %(levelname)s: %(message)s',
-            datefmt="%Y-%m-%d %H:%M:%S",
-            force=True
-        )
+        logging.basicConfig(filename=log_filename,
+                            format='%(asctime)s: %(levelname)s: %(message)s',
+                            datefmt="%Y-%m-%d %H:%M:%S",
+                            force=True)
+
         logger = logging.getLogger()
         logger.setLevel(logging.INFO)
-        return logger
+        return logger  # returns loggers object
+
 
     @staticmethod
     def getDataFromExcel(rowIndex, colIndex):
@@ -84,3 +85,16 @@ class CommonFunction:
         return cellValue
 
 
+    @staticmethod
+    def loginToApp(driver):
+        logger = CommonFunction.loggen()
+        loginObj = SwagLabLoginPage(driver)
+        loginObj.enterUserName(CommonFunction.getAppCred("username"))
+        logger.info("-----UN Entered-----")
+        time.sleep(2)
+        loginObj.enterPassword(CommonFunction.getAppCred("password"))
+        logger.info("-----PWD Entered-----")
+        time.sleep(2)
+        loginObj.clickOnLoginBtn()
+        logger.info("-----Click on Login Button-----")
+        time.sleep(2)

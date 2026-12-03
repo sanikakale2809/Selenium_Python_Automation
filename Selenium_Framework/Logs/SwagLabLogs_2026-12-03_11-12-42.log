@@ -1,0 +1,12 @@
+2026-12-03 11:12:42: INFO: -----UN Entered-----
+2026-12-03 11:12:44: INFO: -----PWD Entered-----
+2026-12-03 11:12:46: INFO: -----Click on Login Button-----
+2026-12-03 11:12:50: INFO: ---------Click on Add To Cart Button--------------
+2026-12-03 11:12:54: INFO: ---------Click on Shopping Card Button--------------
+2026-12-03 11:12:57: INFO: ---------Click on Checkout Btn--------------
+2026-12-03 11:13:00: INFO: ------------Enter First Name--------------
+2026-12-03 11:13:00: INFO: ------------Enter Last Name--------------
+2026-12-03 11:13:00: INFO: ------------Enter Postal Code--------------
+2026-12-03 11:13:03: INFO: ------------Enter Continue Btn--------------
+2026-12-03 11:13:06: INFO: ------------Enter Finish Btn--------------
+2026-12-03 11:13:08: INFO: -----Act & Exp Order Placed Msg------
