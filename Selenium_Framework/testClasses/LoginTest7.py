@@ -39,7 +39,7 @@ class TestSwagLabLoginPage:
 
         driver.quit()
 
-    @pytest.mark.somke
+    @pytest.mark.smoke
     def test_LoginWithInvalidData(self, setup, request):
         driver = setup
 
