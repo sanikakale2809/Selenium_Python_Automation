@@ -24,7 +24,7 @@ class TestSwagLabLoginPage:
 
         homeObj = SwagLabHomePage(driver)
         actHeaderName = homeObj.getLogoText()
-        expHeaderName = "Swag Lab"
+        expHeaderName = "Swag Labs"
 
         if actHeaderName == expHeaderName:
             print("Login Test is Passed")
