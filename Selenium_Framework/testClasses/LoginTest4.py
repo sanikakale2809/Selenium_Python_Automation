@@ -24,7 +24,7 @@ class TestSwagLabLoginPage:
 
         homeObj = SwagLabHomePage(driver)
         actHeaderName = homeObj.getLogoText()
-        expHeaderName = "SwagLab"
+        expHeaderName = "Swag Lab"
 
         if actHeaderName == expHeaderName:
             print("Login Test is Passed")
@@ -54,6 +54,3 @@ class TestSwagLabLoginPage:
             print("Login Failed Test is Failed")
             CommonFunction.captureSS(driver, request.node.name)
             assert False
-
-        time.sleep(3)
-        driver.quit()
