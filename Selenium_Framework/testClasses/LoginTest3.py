@@ -10,7 +10,8 @@ from utilityClasses.UtilityFile import CommonFunction
 
 
 class TestSwagLabLoginPage:
-    def test_LoginWithValidData(self,setup):
+
+    def test_LoginWithValidData(self, setup):
         driver = setup
 
         loginObj = SwagLabLoginPage(driver)
@@ -23,15 +24,14 @@ class TestSwagLabLoginPage:
 
         homeObj = SwagLabHomePage(driver)
         actHeaderName = homeObj.getLogoText()
-        expHeaderName = "SwagLab"
+        expHeaderName = "Swag Labs"
 
-        if actHeaderName == expHeaderName:
-            print("Login Test is Passed")
-            assert True
-        else:
-            print("Login Test is Failed")
-            CommonFunction.captureSS(driver,"test_LoginWithValidData")
-            assert False
+        print("Actual Header Name:", actHeaderName)
+        print("Expected Header Name:", expHeaderName)
+
+        assert actHeaderName == expHeaderName, (
+            f"Header mismatch! Expected: {expHeaderName}, Actual: {actHeaderName}"
+        )
 
     def test_LoginWithInvalidData(self,setup):
         driver = setup
@@ -54,5 +54,3 @@ class TestSwagLabLoginPage:
             CommonFunction.captureSS(driver, "test_TC2_loginWithInvalidData")
             assert False
 
-        time.sleep(3)
-        driver.quit()
